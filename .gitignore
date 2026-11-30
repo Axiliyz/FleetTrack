@@ -105,8 +105,6 @@ coverage.html
 tmp/
 temp/
 
-.claude/
-
 *TODO*
 # автосохранения draw.io
 *.bkp
