@@ -21,7 +21,9 @@ export function LoginScreen() {
       // 401 и 429 auth.login уже перевёл; в dev подсказываем, где обычно причина недоступности
       const offline = !(err instanceof ApiError)
       setError(
-        offline && import.meta.env.DEV ? 'Сервер не отвечает. Проверьте, что API запущен на localhost:8080' : errorText(err),
+        offline && import.meta.env.DEV
+          ? 'Сервер не отвечает. Проверьте, что API запущен на localhost:8080'
+          : errorText(err),
       )
       setPending(false)
     }
@@ -75,7 +77,12 @@ export function LoginScreen() {
         </button>
 
         {demo && (
-          <button type="button" className="btn" disabled={pending} onClick={() => void enter(demo.email, demo.password)}>
+          <button
+            type="button"
+            className="btn"
+            disabled={pending}
+            onClick={() => void enter(demo.email, demo.password)}
+          >
             Войти в демо-парк
           </button>
         )}

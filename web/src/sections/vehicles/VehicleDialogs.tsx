@@ -41,11 +41,23 @@ export function CreateVehicleDialog({ onClose }: { onClose: () => void }) {
       </label>
       <label className="field">
         <span>VIN</span>
-        <input required maxLength={20} value={vin} onChange={(e) => setVin(e.target.value)} placeholder="XTA21099012345678" />
+        <input
+          required
+          maxLength={20}
+          value={vin}
+          onChange={(e) => setVin(e.target.value)}
+          placeholder="XTA21099012345678"
+        />
       </label>
       <label className="field">
         <span>Модель</span>
-        <input required maxLength={30} value={model} onChange={(e) => setModel(e.target.value)} placeholder="КАМАЗ 54901" />
+        <input
+          required
+          maxLength={30}
+          value={model}
+          onChange={(e) => setModel(e.target.value)}
+          placeholder="КАМАЗ 54901"
+        />
       </label>
     </FormDialog>
   )

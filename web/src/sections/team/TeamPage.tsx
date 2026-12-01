@@ -36,7 +36,12 @@ export function TeamPage() {
       }
     >
       <FilterBar active={list.active} onReset={list.reset}>
-        <FilterSelect label="Роль" value={list.filter.role} onChange={(v) => list.set('role', v)} options={optionsOf(ROLE_LABEL)} />
+        <FilterSelect
+          label="Роль"
+          value={list.filter.role}
+          onChange={(v) => list.set('role', v)}
+          options={optionsOf(ROLE_LABEL)}
+        />
       </FilterBar>
 
       <QueryView
@@ -122,7 +127,8 @@ function CreateUserDialog({ onClose }: { onClose: () => void }) {
       // бэк требует driver_id у водителя и не принимает его у остальных ролей
       ...(isDriver && { driver_id: Number(driverId) }),
     }
-    const found = isDriver && !driverId ? 'выберите карточку водителя' : passwordProblem(user.password, user.email, user.name)
+    const found =
+      isDriver && !driverId ? 'выберите карточку водителя' : passwordProblem(user.password, user.email, user.name)
     setProblem(found)
     if (!found) create.mutate(user, { onSuccess: onClose })
   }

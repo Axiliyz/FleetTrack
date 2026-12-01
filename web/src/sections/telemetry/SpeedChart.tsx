@@ -74,7 +74,12 @@ export function SpeedChart({ points, threshold }: { points: TelemetryEvent[]; th
 
             {hovered && hover !== null && (
               <g className="chart-cursor">
-                <line x1={plot.x(plot.times[hover])} x2={plot.x(plot.times[hover])} y1={PAD.top} y2={HEIGHT - PAD.bottom} />
+                <line
+                  x1={plot.x(plot.times[hover])}
+                  x2={plot.x(plot.times[hover])}
+                  y1={PAD.top}
+                  y2={HEIGHT - PAD.bottom}
+                />
                 <circle cx={plot.x(plot.times[hover])} cy={plot.y(hovered.speed_kmh)} r={4} />
               </g>
             )}

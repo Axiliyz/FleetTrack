@@ -88,15 +88,33 @@ kbd {
 }
 
 /* состояние → цвет лампы */
-[data-cond='trip'] { --c: var(--lamp-trip); }
-[data-cond='idle'] { --c: var(--lamp-idle); }
-[data-cond='service'] { --c: var(--lamp-service); }
-[data-cond='alarm'] { --c: var(--lamp-alarm); }
-[data-cond='offline'] { --c: var(--lamp-offline); }
-[data-tone='alarm'] { --c: var(--lamp-alarm); }
-[data-tone='warn'] { --c: var(--lamp-trip); }
-[data-tone='ok'] { --c: var(--lamp-idle); }
-[data-tone='info'] { --c: var(--ink-dim); }
+[data-cond='trip'] {
+  --c: var(--lamp-trip);
+}
+[data-cond='idle'] {
+  --c: var(--lamp-idle);
+}
+[data-cond='service'] {
+  --c: var(--lamp-service);
+}
+[data-cond='alarm'] {
+  --c: var(--lamp-alarm);
+}
+[data-cond='offline'] {
+  --c: var(--lamp-offline);
+}
+[data-tone='alarm'] {
+  --c: var(--lamp-alarm);
+}
+[data-tone='warn'] {
+  --c: var(--lamp-trip);
+}
+[data-tone='ok'] {
+  --c: var(--lamp-idle);
+}
+[data-tone='info'] {
+  --c: var(--ink-dim);
+}
 
 .lamp {
   flex: none;
@@ -581,7 +599,10 @@ kbd {
     linear-gradient(to right, rgb(214 222 207 / 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(214 222 207 / 0.035) 1px, transparent 1px),
     radial-gradient(ellipse at center, transparent 55%, rgb(5 10 8 / 0.55) 100%);
-  background-size: 32px 32px, 32px 32px, 100% 100%;
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%;
   z-index: 1;
 }
 
@@ -646,7 +667,9 @@ kbd {
   border-radius: 50%;
   border: 1.5px solid var(--board);
   background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.65) 0 14%, var(--c) 46%);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 14px 3px color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent),
+    0 0 14px 3px color-mix(in srgb, var(--c) 45%, transparent);
 }
 
 .unit[data-cond='offline'] .unit-lamp {

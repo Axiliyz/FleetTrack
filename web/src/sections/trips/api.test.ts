@@ -92,7 +92,13 @@ describe('рейс и статус машины', () => {
 
 describe('tripParams', () => {
   it('даты из адреса — в RFC3339, «по» включает весь день', () => {
-    const params = tripParams({ status: '', vehicle_id: '3', driver_id: '', started_from: '2026-10-01', started_to: '2026-10-02' })
+    const params = tripParams({
+      status: '',
+      vehicle_id: '3',
+      driver_id: '',
+      started_from: '2026-10-01',
+      started_to: '2026-10-02',
+    })
     expect(params.vehicle_id).toBe('3')
     expect(new Date(params.started_from ?? '').getDate()).toBe(1)
     expect(new Date(params.started_to ?? '').getHours()).toBe(23)

@@ -64,7 +64,11 @@ export function DriversPage() {
                       <td className="nowrap">{d.updated_at ? formatDateTime(d.updated_at) : '—'}</td>
                       {manageFleet && (
                         <td className="row-actions">
-                          <button type="button" className="btn btn-sm" onClick={() => setDialog({ kind: 'rename', driver: d })}>
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() => setDialog({ kind: 'rename', driver: d })}
+                          >
                             Переименовать
                           </button>
                           <button

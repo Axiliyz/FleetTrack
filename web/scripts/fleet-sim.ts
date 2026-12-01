@@ -76,9 +76,14 @@ class ApiClient {
   private refreshing: Promise<void> | null = null
 
   private refresh(): Promise<void> {
-    this.refreshing ??= this.call<{ access_token: string; refresh_token: string }>('POST', '/refresh', {
-      refresh_token: this.refreshToken,
-    }, true)
+    this.refreshing ??= this.call<{ access_token: string; refresh_token: string }>(
+      'POST',
+      '/refresh',
+      {
+        refresh_token: this.refreshToken,
+      },
+      true,
+    )
       .then((t) => this.setTokens(t))
       .finally(() => (this.refreshing = null))
     return this.refreshing
@@ -90,7 +95,18 @@ class ApiClient {
 // Российские номера в базе храним латинскими буквами-двойниками: валидатор бэка считает длину номера
 // в байтах, а кириллическая буква в UTF-8 занимает два байта. Фронт показывает оба варианта одинаково
 const CYR_TO_LAT: Record<string, string> = {
-  А: 'A', В: 'B', Е: 'E', К: 'K', М: 'M', Н: 'H', О: 'O', Р: 'P', С: 'C', Т: 'T', У: 'Y', Х: 'X',
+  А: 'A',
+  В: 'B',
+  Е: 'E',
+  К: 'K',
+  М: 'M',
+  Н: 'H',
+  О: 'O',
+  Р: 'P',
+  С: 'C',
+  Т: 'T',
+  У: 'Y',
+  Х: 'X',
 }
 const latinPlate = (plate: string) => [...plate].map((ch) => CYR_TO_LAT[ch] ?? ch).join('')
 
@@ -162,7 +178,8 @@ async function main() {
   const email = DEMO_EMAIL ?? adminEmail
   const password = DEMO_PASSWORD ?? adminPassword
   // учётку демо-стенда и так знают из окружения
-  if (!demo) saveCredentials({ api: API, organization: orgName, email, password, created_at: new Date(stamp).toISOString() })
+  if (!demo)
+    saveCredentials({ api: API, organization: orgName, email, password, created_at: new Date(stamp).toISOString() })
 
   const rules: Array<{ type: AlertType; name: string; threshold: number; severity: string }> = [
     { type: 'SPEED_EXCEEDED', name: 'Превышение 90 км/ч', threshold: 90, severity: 'HIGH' },
@@ -189,7 +206,11 @@ async function main() {
   const plates = new Map<number, string>()
   for (const [i, v] of snap.vehicles.entries()) {
     const plate = latinPlate(v.number_plate)
-    const created = await client.call<{ id: number }>('POST', '/vehicles', { vin: v.vin, number_plate: plate, model: v.model })
+    const created = await client.call<{ id: number }>('POST', '/vehicles', {
+      vin: v.vin,
+      number_plate: plate,
+      model: v.model,
+    })
     vehicleIds.set(v.id, created.id)
     plates.set(v.id, plate)
 
@@ -211,7 +232,9 @@ async function main() {
   }
   for (const trip of snap.trips.filter((t) => t.status === 'RUNNING')) await openTrip(trip)
 
-  log(`готово: ${snap.drivers.length} водителей, ${snap.vehicles.length} машин с трекерами, ${tripIds.size} рейсов в пути`)
+  log(
+    `готово: ${snap.drivers.length} водителей, ${snap.vehicles.length} машин с трекерами, ${tripIds.size} рейсов в пути`,
+  )
   console.log(
     demo
       ? `\n  Демо-парк готов: вход под ${email}, время ×${SCALE}\n`
@@ -278,7 +301,9 @@ async function main() {
         if (!tripIds.has(trip.id) && trip.status === 'RUNNING') {
           enqueue(trip.vehicle_id, () => openTrip(trip))
         } else if (tripIds.has(trip.id) && trip.status === 'SUCCEEDED') {
-          enqueue(trip.vehicle_id, () => client.call('PATCH', `/trips/${tripIds.get(trip.id)}`, { status: 'SUCCEEDED' }))
+          enqueue(trip.vehicle_id, () =>
+            client.call('PATCH', `/trips/${tripIds.get(trip.id)}`, { status: 'SUCCEEDED' }),
+          )
           log(`рейс ${plates.get(trip.vehicle_id)} завершён, ${Math.round(trip.distance_km)} км`)
         }
         return
@@ -306,7 +331,9 @@ async function main() {
   const silenceOnce = () => {
     // связь «теряет» машина, которая сейчас едет, — на стоянке это никто бы не заметил
     const moving = [...lastSpeed].filter(([id, speed]) => speed > 0 && (silentUntil.get(id) ?? 0) < Date.now())
-    const victim = moving.length ? snap.vehicles.find((v) => v.id === moving[Math.floor(Math.random() * moving.length)][0]) : undefined
+    const victim = moving.length
+      ? snap.vehicles.find((v) => v.id === moving[Math.floor(Math.random() * moving.length)][0])
+      : undefined
     if (!victim) return
     silentUntil.set(victim.id, Date.now() + SILENCE_FOR_S * 1000)
     log(`трекер ${plates.get(victim.id)} молчит ${SILENCE_FOR_S} с — бэк должен поднять DEVICE_OFFLINE`)

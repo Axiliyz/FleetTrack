@@ -53,7 +53,11 @@ export function VehiclesPage() {
       <QueryView
         query={query}
         isEmpty={(page) => page.rows.length === 0 && list.offset === 0}
-        empty={list.active ? 'По фильтру ничего не нашлось.' : 'Машин пока нет. Добавьте первую — или запустите генератор парка.'}
+        empty={
+          list.active
+            ? 'По фильтру ничего не нашлось.'
+            : 'Машин пока нет. Добавьте первую — или запустите генератор парка.'
+        }
       >
         {(page) => (
           <>
@@ -83,7 +87,11 @@ export function VehiclesPage() {
                       </td>
                       {manageFleet && (
                         <td className="row-actions">
-                          <button type="button" className="btn btn-sm" onClick={() => setDialog({ kind: 'edit', vehicle: v })}>
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() => setDialog({ kind: 'edit', vehicle: v })}
+                          >
                             Изменить
                           </button>
                           <button

@@ -29,7 +29,8 @@ export function Roster() {
       </div>
 
       <p className="hint">
-        <kbd>P</kbd> или <kbd>Пробел</kbd> пауза, <kbd>[</kbd> <kbd>]</kbd> соседняя машина, <kbd>F</kbd> следить, <kbd>Esc</kbd> снять выбор
+        <kbd>P</kbd> или <kbd>Пробел</kbd> пауза, <kbd>[</kbd> <kbd>]</kbd> соседняя машина, <kbd>F</kbd> следить,{' '}
+        <kbd>Esc</kbd> снять выбор
       </p>
     </aside>
   )

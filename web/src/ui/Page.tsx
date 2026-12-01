@@ -62,7 +62,12 @@ export function QueryView<T>({
   isEmpty?: (data: T) => boolean
   children: (data: T) => ReactNode
 }) {
-  if (query.isPending) return <p className="empty" role="status">Загружаю…</p>
+  if (query.isPending)
+    return (
+      <p className="empty" role="status">
+        Загружаю…
+      </p>
+    )
   if (query.isError) {
     return (
       <div className="empty" role="alert">
@@ -112,9 +117,7 @@ export function Pager({
       >
         Назад
       </button>
-      <span className="pager-range">
-        {shown > 0 ? `${offset + 1}–${offset + shown}` : 'пусто'}
-      </span>
+      <span className="pager-range">{shown > 0 ? `${offset + 1}–${offset + shown}` : 'пусто'}</span>
       <button type="button" className="btn btn-sm" disabled={!hasNext} onClick={() => onChange(offset + pageSize)}>
         Дальше
       </button>

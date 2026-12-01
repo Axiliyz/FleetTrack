@@ -97,9 +97,9 @@ export const useStartTrip = () =>
   )
 
 export const useSetTripStatus = () =>
-  useApiMutation(({ id, status }: { id: number; status: TripStatus }) => setTripStatus(id, status), [
-    tripKeys.all,
-    vehicleKeys.all,
-  ])
+  useApiMutation(
+    ({ id, status }: { id: number; status: TripStatus }) => setTripStatus(id, status),
+    [tripKeys.all, vehicleKeys.all],
+  )
 
 export const useDeleteTrip = () => useApiMutation(removeTrip, [tripKeys.all, vehicleKeys.all])

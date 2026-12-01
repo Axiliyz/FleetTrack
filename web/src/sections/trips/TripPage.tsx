@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { formatDateTime, formatDuration, formatInt } from '../../lib/format'
 import { TRIP_STATUS_LABEL, TRIP_STATUS_TONE } from '../../lib/labels'
 import { useIdParam } from '../../lib/useIdParam'
+import { useNow } from '../../lib/useNow'
 import { useAccess } from '../../state/session'
 import type { Trip } from '../../types'
 import { Page, QueryView, Status } from '../../ui/Page'
@@ -38,8 +39,9 @@ function TripView({ trip }: { trip: Trip }) {
   const track = useTrack({ tripId: trip.id })
   const [dialog, setDialog] = useState<'status' | 'delete' | null>(null)
   const close = () => setDialog(null)
+  const now = useNow()
 
-  const end = trip.ended_at ? Date.parse(trip.ended_at) : Date.now()
+  const end = trip.ended_at ? Date.parse(trip.ended_at) : now
 
   return (
     <Page

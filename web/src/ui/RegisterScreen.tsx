@@ -66,7 +66,14 @@ export function RegisterScreen() {
         </label>
         <label className="field">
           <span>Пароль</span>
-          <input type="password" required minLength={8} maxLength={72} autoComplete="new-password" {...field('admin_password')} />
+          <input
+            type="password"
+            required
+            minLength={8}
+            maxLength={72}
+            autoComplete="new-password"
+            {...field('admin_password')}
+          />
         </label>
 
         {error && <FormError error={error} />}

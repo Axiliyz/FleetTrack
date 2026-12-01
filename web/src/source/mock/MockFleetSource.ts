@@ -454,8 +454,7 @@ export class MockFleetSource implements FleetSource {
     const busy = new Map<number, Array<[number, number]>>()
     const overlaps = (vid: number, from: number, to: number) =>
       (busy.get(vid) ?? []).some(([a, b]) => from < b && to > a)
-    const reserve = (vid: number, from: number, to: number) =>
-      busy.set(vid, [...(busy.get(vid) ?? []), [from, to]])
+    const reserve = (vid: number, from: number, to: number) => busy.set(vid, [...(busy.get(vid) ?? []), [from, to]])
 
     const running = [...this.trips.values()]
     for (const t of running) reserve(t.vehicle_id, Date.parse(t.started_at), Infinity)

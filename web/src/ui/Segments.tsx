@@ -30,8 +30,7 @@ export function Segments({
     >
       {Array.from({ length: count }, (_, i) => {
         const from = i * step
-        const zone =
-          threshold !== undefined && (danger === 'above' ? from >= threshold : from + step <= threshold)
+        const zone = threshold !== undefined && (danger === 'above' ? from >= threshold : from + step <= threshold)
         const on = i < lit
         // скорость: красным горит только часть сверх порога; топливо: вся шкала, когда бак ниже порога
         const hot = on && (danger === 'above' ? zone : alarm)

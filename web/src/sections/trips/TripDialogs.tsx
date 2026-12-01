@@ -57,7 +57,9 @@ export function StartTripDialog({ onClose }: { onClose: () => void }) {
           ))}
         </select>
       </label>
-      {!loading && free.length === 0 && <p className="field-note">Свободных машин нет: все в рейсе или на обслуживании.</p>}
+      {!loading && free.length === 0 && (
+        <p className="field-note">Свободных машин нет: все в рейсе или на обслуживании.</p>
+      )}
       <label className="field">
         <span>Водитель</span>
         <select required value={driver} onChange={(e) => setDriver(e.target.value)}>
@@ -102,7 +104,9 @@ export function TripStatusDialog({ trip, onClose }: { trip: Trip; onClose: () =>
         </select>
       </label>
       {trip.status === 'RUNNING' && (
-        <p className="field-note">Завершённый или отменённый рейс освобождает машину — её можно снова отправить в рейс.</p>
+        <p className="field-note">
+          Завершённый или отменённый рейс освобождает машину — её можно снова отправить в рейс.
+        </p>
       )}
     </FormDialog>
   )

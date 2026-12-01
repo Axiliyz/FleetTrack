@@ -2,13 +2,7 @@ import { Link } from 'react-router'
 import { PAGE_SIZE } from '../../api/query'
 import { errorText } from '../../api/errors'
 import { formatDateTime, formatDecimal, formatTime } from '../../lib/format'
-import {
-  ALERT_STATUS_LABEL,
-  ALERT_STATUS_TONE,
-  SEVERITY_LABEL,
-  SEVERITY_TONE,
-  optionsOf,
-} from '../../lib/labels'
+import { ALERT_STATUS_LABEL, ALERT_STATUS_TONE, SEVERITY_LABEL, SEVERITY_TONE, optionsOf } from '../../lib/labels'
 import { useListParams } from '../../lib/useListParams'
 import { ALERT_LABEL } from '../../state/selectors'
 import { useAccess } from '../../state/session'
@@ -80,7 +74,9 @@ export function AlertsPage() {
                     <th scope="col">Когда</th>
                     <th scope="col">Машина</th>
                     <th scope="col">Что случилось</th>
-                    <th scope="col" className="num">Значение</th>
+                    <th scope="col" className="num">
+                      Значение
+                    </th>
                     <th scope="col">Критичность</th>
                     <th scope="col">Состояние</th>
                     {manageFleet && <th scope="col" aria-label="Действия" />}
@@ -105,13 +101,17 @@ export function AlertsPage() {
                           <b>{ALERT_LABEL[a.type]}</b>
                           <span className="cell-note">{a.message}</span>
                         </td>
-                        <td className="num">{a.value === null ? '—' : `${formatDecimal(a.value)} ${VALUE_UNIT[a.type]}`}</td>
+                        <td className="num">
+                          {a.value === null ? '—' : `${formatDecimal(a.value)} ${VALUE_UNIT[a.type]}`}
+                        </td>
                         <td>
                           <Status tone={SEVERITY_TONE[a.severity]}>{SEVERITY_LABEL[a.severity]}</Status>
                         </td>
                         <td>
                           <Status tone={ALERT_STATUS_TONE[a.status]}>{ALERT_STATUS_LABEL[a.status]}</Status>
-                          {a.acknowledged_at && <span className="cell-note">принята в {formatTime(a.acknowledged_at)}</span>}
+                          {a.acknowledged_at && (
+                            <span className="cell-note">принята в {formatTime(a.acknowledged_at)}</span>
+                          )}
                           {a.resolved_at && <span className="cell-note">закрыта в {formatTime(a.resolved_at)}</span>}
                         </td>
                         {manageFleet && (

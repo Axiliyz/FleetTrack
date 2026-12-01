@@ -47,7 +47,11 @@ export function EventLog() {
                   </button>
                 )}
                 {alert?.status === 'FIRED' && (
-                  <button type="button" className="btn btn-alarm btn-sm" onClick={() => void acknowledgeAlert(alert.id)}>
+                  <button
+                    type="button"
+                    className="btn btn-alarm btn-sm"
+                    onClick={() => void acknowledgeAlert(alert.id)}
+                  >
                     Принять
                   </button>
                 )}

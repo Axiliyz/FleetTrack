@@ -36,7 +36,8 @@ export function SendPointDialog({
     }
     let found: string | null = null
     if (!Number.isInteger(point.device_id) || point.device_id <= 0) found = 'Укажите номер трекера'
-    else if (!(Math.abs(point.lat) <= 90) || !(Math.abs(point.lon) <= 180)) found = 'Широта от −90 до 90, долгота от −180 до 180'
+    else if (!(Math.abs(point.lat) <= 90) || !(Math.abs(point.lon) <= 180))
+      found = 'Широта от −90 до 90, долгота от −180 до 180'
     else if (point.fuel !== null && !(point.fuel >= 0 && point.fuel <= 100)) found = 'Топливо — от 0 до 100%'
     setProblem(found)
     if (!found) send.mutate(point, { onSuccess: onClose })
@@ -62,11 +63,23 @@ export function SendPointDialog({
       <div className="field-row">
         <label className="field">
           <span>Широта</span>
-          <input inputMode="decimal" required value={lat} onChange={(e) => setLat(e.target.value)} placeholder="55.7558" />
+          <input
+            inputMode="decimal"
+            required
+            value={lat}
+            onChange={(e) => setLat(e.target.value)}
+            placeholder="55.7558"
+          />
         </label>
         <label className="field">
           <span>Долгота</span>
-          <input inputMode="decimal" required value={lon} onChange={(e) => setLon(e.target.value)} placeholder="37.6173" />
+          <input
+            inputMode="decimal"
+            required
+            value={lon}
+            onChange={(e) => setLon(e.target.value)}
+            placeholder="37.6173"
+          />
         </label>
       </div>
       <label className="field">

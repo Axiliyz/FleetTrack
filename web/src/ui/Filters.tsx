@@ -1,7 +1,15 @@
 import { useState, type ReactNode } from 'react'
 
 // Панель фильтров над таблицей: все фильтры в один ряд, «Сбросить» — когда есть что сбрасывать
-export function FilterBar({ active, onReset, children }: { active: boolean; onReset: () => void; children: ReactNode }) {
+export function FilterBar({
+  active,
+  onReset,
+  children,
+}: {
+  active: boolean
+  onReset: () => void
+  children: ReactNode
+}) {
   return (
     <div className="filters" role="search">
       {children}
@@ -88,7 +96,15 @@ export function FilterText({
   )
 }
 
-export function FilterDate({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+export function FilterDate({
+  label,
+  value,
+  onChange,
+}: {
+  label: string
+  value: string
+  onChange: (value: string) => void
+}) {
   return (
     <label className="filter">
       <span>{label}</span>

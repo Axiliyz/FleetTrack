@@ -84,7 +84,12 @@ function DeviceLookup({ initial, onOpen }: { initial: number | null; onOpen: (id
     <form className="filters" role="search" onSubmit={submit}>
       <label className="filter">
         <span>Трекер №</span>
-        <input inputMode="numeric" value={value} onChange={(e) => setValue(e.target.value)} placeholder="например, 12" />
+        <input
+          inputMode="numeric"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder="например, 12"
+        />
       </label>
       <button type="submit" className="btn btn-sm">
         Найти
@@ -125,7 +130,9 @@ function DeviceCard({
               <div>
                 <dt>Состояние</dt>
                 <dd>
-                  <Status tone={device.status === 'ACTIVE' ? 'ok' : 'warn'}>{DEVICE_STATUS_LABEL[device.status]}</Status>
+                  <Status tone={device.status === 'ACTIVE' ? 'ok' : 'warn'}>
+                    {DEVICE_STATUS_LABEL[device.status]}
+                  </Status>
                 </dd>
               </div>
               <div>

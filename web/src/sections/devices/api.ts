@@ -34,5 +34,7 @@ export const useCreateDevice = () => useApiMutation(devicesApi.create, [deviceKe
 // удалённый трекер пропадает и из «на связи»
 export const useDeleteDevice = () => useApiMutation(devicesApi.remove, [deviceKeys.all, telemetryKeys.recent])
 export const useAssignDevice = () =>
-  useApiMutation(({ deviceId, vehicleId }: { deviceId: number; vehicleId: number }) =>
-    devicesApi.assign(deviceId, vehicleId), [deviceKeys.all])
+  useApiMutation(
+    ({ deviceId, vehicleId }: { deviceId: number; vehicleId: number }) => devicesApi.assign(deviceId, vehicleId),
+    [deviceKeys.all],
+  )

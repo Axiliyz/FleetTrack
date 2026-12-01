@@ -175,9 +175,21 @@ export const useFleet = create<FleetState>()((set, get) => ({
         let entry: LogEntry | null = null
         if (!prev && trip.status === 'RUNNING') {
           const driver = state.drivers[trip.driver_id]?.name ?? `водитель №${trip.driver_id}`
-          entry = { key: `trip-${trip.id}-start`, at: trip.started_at, tone: 'info', text: `Рейс №${trip.id} начат, за рулём ${driver}`, vehicleId: trip.vehicle_id }
+          entry = {
+            key: `trip-${trip.id}-start`,
+            at: trip.started_at,
+            tone: 'info',
+            text: `Рейс №${trip.id} начат, за рулём ${driver}`,
+            vehicleId: trip.vehicle_id,
+          }
         } else if (prev?.status === 'RUNNING' && trip.status === 'SUCCEEDED') {
-          entry = { key: `trip-${trip.id}-end`, at: trip.ended_at ?? trip.started_at, tone: 'ok', text: `Рейс №${trip.id} завершён, ${Math.round(trip.distance_km)} км`, vehicleId: trip.vehicle_id }
+          entry = {
+            key: `trip-${trip.id}-end`,
+            at: trip.ended_at ?? trip.started_at,
+            tone: 'ok',
+            text: `Рейс №${trip.id} завершён, ${Math.round(trip.distance_km)} км`,
+            vehicleId: trip.vehicle_id,
+          }
         }
         set({
           trips: { ...state.trips, [trip.id]: trip },
@@ -191,11 +203,30 @@ export const useFleet = create<FleetState>()((set, get) => ({
         const label = ALERT_LABEL[alert.type]
         let entry: LogEntry | null = null
         if (!prev) {
-          entry = { key: `alert-${alert.id}`, at: alert.created_at, tone: toneOf(alert), text: `${label}: ${alert.message}`, vehicleId: alert.vehicle_id, alertId: alert.id }
+          entry = {
+            key: `alert-${alert.id}`,
+            at: alert.created_at,
+            tone: toneOf(alert),
+            text: `${label}: ${alert.message}`,
+            vehicleId: alert.vehicle_id,
+            alertId: alert.id,
+          }
         } else if (prev.status !== alert.status && alert.status === 'ACKNOWLEDGED') {
-          entry = { key: `alert-${alert.id}-ack`, at: alert.acknowledged_at ?? alert.created_at, tone: 'info', text: `Принято в работу: ${label.toLowerCase()}`, vehicleId: alert.vehicle_id }
+          entry = {
+            key: `alert-${alert.id}-ack`,
+            at: alert.acknowledged_at ?? alert.created_at,
+            tone: 'info',
+            text: `Принято в работу: ${label.toLowerCase()}`,
+            vehicleId: alert.vehicle_id,
+          }
         } else if (prev.status !== alert.status && alert.status === 'RESOLVED') {
-          entry = { key: `alert-${alert.id}-resolved`, at: alert.resolved_at ?? alert.created_at, tone: 'ok', text: `Закрыто: ${label.toLowerCase()}`, vehicleId: alert.vehicle_id }
+          entry = {
+            key: `alert-${alert.id}-resolved`,
+            at: alert.resolved_at ?? alert.created_at,
+            tone: 'ok',
+            text: `Закрыто: ${label.toLowerCase()}`,
+            vehicleId: alert.vehicle_id,
+          }
         }
         set({
           alerts: { ...state.alerts, [alert.id]: alert },

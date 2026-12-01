@@ -71,7 +71,9 @@ function DriverView({ driver }: { driver: Driver }) {
             </div>
             <div>
               <dt>Сейчас</dt>
-              <dd>{totals.running ? <Link to={`/trips/${totals.running}`}>в рейсе №{totals.running}</Link> : 'отдыхает'}</dd>
+              <dd>
+                {totals.running ? <Link to={`/trips/${totals.running}`}>в рейсе №{totals.running}</Link> : 'отдыхает'}
+              </dd>
             </div>
           </dl>
         </section>

@@ -14,7 +14,9 @@ afterEach(async () => {
 
 describe('decodeClaims', () => {
   it('читает роль и организацию, в том числе с кириллицей в base64url', () => {
-    const claims = decodeClaims(token({ user_id: 1, organization_id: 5, driver_id: null, role: 'DISPATCHER', exp: 1, note: 'ё' }))
+    const claims = decodeClaims(
+      token({ user_id: 1, organization_id: 5, driver_id: null, role: 'DISPATCHER', exp: 1, note: 'ё' }),
+    )
     expect(claims).toMatchObject({ user_id: 1, organization_id: 5, role: 'DISPATCHER' })
   })
 

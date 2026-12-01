@@ -12,8 +12,7 @@ const toDeg = (rad: number) => (rad * 180) / Math.PI
 export function haversineKm([lon1, lat1]: LngLat, [lon2, lat2]: LngLat): number {
   const dLat = toRad(lat2 - lat1)
   const dLon = toRad(lon2 - lon1)
-  const h =
-    Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(h))
 }
 

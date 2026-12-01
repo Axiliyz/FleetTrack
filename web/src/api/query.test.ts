@@ -14,9 +14,9 @@ describe('apiList', () => {
 
 describe('withQuery', () => {
   it('пропускает пустые значения и кодирует остальные', () => {
-    expect(withQuery('/trips', { status: 'RUNNING', driver_id: '', vehicle_id: null, offset: 0, from: undefined })).toBe(
-      '/trips?status=RUNNING&offset=0',
-    )
+    expect(
+      withQuery('/trips', { status: 'RUNNING', driver_id: '', vehicle_id: null, offset: 0, from: undefined }),
+    ).toBe('/trips?status=RUNNING&offset=0')
     expect(withQuery('/vehicles', { number_plate: 'А123ВС77' })).toBe('/vehicles?number_plate=%D0%90123%D0%92%D0%A177')
   })
 

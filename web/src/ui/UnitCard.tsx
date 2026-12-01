@@ -64,15 +64,25 @@ function UnitCardBody({ vehicleId }: { vehicleId: number }) {
 
       <div className="gauges">
         <div className="gauge">
-          <span className="gauge-value" data-over={speedLimit !== undefined && speed > speedLimit || undefined}>
+          <span className="gauge-value" data-over={(speedLimit !== undefined && speed > speedLimit) || undefined}>
             {Math.round(speed)}
             <small>км/ч</small>
           </span>
-          <Segments value={speed} max={SPEED_SCALE_MAX} count={26} threshold={speedLimit} danger="above" label="Скорость" />
+          <Segments
+            value={speed}
+            max={SPEED_SCALE_MAX}
+            count={26}
+            threshold={speedLimit}
+            danger="above"
+            label="Скорость"
+          />
           {speedLimit !== undefined && <span className="gauge-note">Порог {speedLimit} км/ч</span>}
         </div>
         <div className="gauge">
-          <span className="gauge-value" data-over={fuel !== null && fuelLimit !== undefined && fuel < fuelLimit || undefined}>
+          <span
+            className="gauge-value"
+            data-over={(fuel !== null && fuelLimit !== undefined && fuel < fuelLimit) || undefined}
+          >
             {fuel === null ? '—' : Math.round(fuel)}
             <small>% топлива</small>
           </span>
@@ -146,7 +156,7 @@ function UnitCardBody({ vehicleId }: { vehicleId: number }) {
             </div>
             <div>
               <dt>Максимальная</dt>
-              <dd data-over={speedLimit !== undefined && trip.max_speed_kmh > speedLimit || undefined}>
+              <dd data-over={(speedLimit !== undefined && trip.max_speed_kmh > speedLimit) || undefined}>
                 {Math.round(trip.max_speed_kmh)} км/ч
               </dd>
             </div>

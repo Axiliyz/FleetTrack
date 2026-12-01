@@ -6,7 +6,16 @@ import { ApiError } from '../../api/client'
 
 const SNAPSHOT: FleetSnapshot = {
   org: { id: 5, name: 'Северный тракт' },
-  vehicles: [{ id: 3, organization_id: 5, vin: 'XTA21099012345678', number_plate: 'A123BC77', model: 'КАМАЗ', status: 'ON_TRIP' }],
+  vehicles: [
+    {
+      id: 3,
+      organization_id: 5,
+      vin: 'XTA21099012345678',
+      number_plate: 'A123BC77',
+      model: 'КАМАЗ',
+      status: 'ON_TRIP',
+    },
+  ],
   drivers: [],
   trips: [],
   positions: [],
@@ -54,7 +63,10 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
-  vi.stubGlobal('fetch', vi.fn(async () => json(null)))
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => json(null)),
+  )
   await auth.logout()
   vi.unstubAllGlobals()
 })
@@ -149,7 +161,9 @@ describe('ApiFleetSource', () => {
   })
 
   it('переводит ответы на «Принять» в понятный текст', () => {
-    expect(ackErrorText(new ApiError(409, 'alert is already acknowledged or resolved'))).toBe('алерт уже принят или закрыт')
+    expect(ackErrorText(new ApiError(409, 'alert is already acknowledged or resolved'))).toBe(
+      'алерт уже принят или закрыт',
+    )
     expect(ackErrorText(new ApiError(403, 'forbidden'))).toBe('недостаточно прав')
     expect(ackErrorText(new TypeError('Failed to fetch'))).toBe('нет связи с сервером')
   })
@@ -180,7 +194,9 @@ describe('api client', () => {
   it('если refresh не удался, сессия завершается', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (input: RequestInfo | URL) => (String(input).endsWith('/refresh') ? json('revoked', 401) : json('expired', 401))),
+      vi.fn(async (input: RequestInfo | URL) =>
+        String(input).endsWith('/refresh') ? json('revoked', 401) : json('expired', 401),
+      ),
     )
     await expect(api('/alerts')).rejects.toMatchObject({ status: 401 })
     expect(auth.current()).toBeNull()

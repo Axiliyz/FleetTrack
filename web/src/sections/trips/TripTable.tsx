@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { formatDateTime, formatDuration, formatInt } from '../../lib/format'
 import { TRIP_STATUS_LABEL, TRIP_STATUS_TONE } from '../../lib/labels'
+import { useNow } from '../../lib/useNow'
 import type { Trip } from '../../types'
 import { QueryView, Status } from '../../ui/Page'
 import { Plate } from '../../ui/Plate'
@@ -46,7 +47,7 @@ export function TripRows({
 }) {
   const vehicles = useVehicleIndex().data ?? {}
   const drivers = useDriverIndex().data ?? {}
-  const now = Date.now()
+  const now = useNow()
 
   return (
     <div className="table-wrap">
@@ -57,9 +58,15 @@ export function TripRows({
             {showVehicle && <th scope="col">Машина</th>}
             {showDriver && <th scope="col">Водитель</th>}
             <th scope="col">Начат</th>
-            <th scope="col" className="num">В пути</th>
-            <th scope="col" className="num">Пробег</th>
-            <th scope="col" className="num">Средняя / макс.</th>
+            <th scope="col" className="num">
+              В пути
+            </th>
+            <th scope="col" className="num">
+              Пробег
+            </th>
+            <th scope="col" className="num">
+              Средняя / макс.
+            </th>
             <th scope="col">Статус</th>
             {actions && <th scope="col" aria-label="Действия" />}
           </tr>

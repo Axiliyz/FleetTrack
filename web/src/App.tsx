@@ -23,8 +23,22 @@ import { SideNav } from './ui/SideNav'
 const MapPage = lazy(() => import('./ui/Dispatch').then((m) => ({ default: m.MapPage })))
 
 const router = createBrowserRouter([
-  { path: '/login', element: <PublicOnly><LoginScreen /></PublicOnly> },
-  { path: '/register', element: <PublicOnly><RegisterScreen /></PublicOnly> },
+  {
+    path: '/login',
+    element: (
+      <PublicOnly>
+        <LoginScreen />
+      </PublicOnly>
+    ),
+  },
+  {
+    path: '/register',
+    element: (
+      <PublicOnly>
+        <RegisterScreen />
+      </PublicOnly>
+    ),
+  },
   {
     element: <Shell />,
     children: [

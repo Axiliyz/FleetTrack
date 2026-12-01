@@ -61,8 +61,9 @@ export function useVehicle(id: number) {
 export const useCreateVehicle = () => useApiMutation(vehiclesApi.create, [vehicleKeys.all])
 
 export const useUpdateVehicle = () =>
-  useApiMutation(({ id, patch }: { id: number; patch: VehiclePatch }) => vehiclesApi.update(id, patch), [
-    vehicleKeys.all,
-  ])
+  useApiMutation(
+    ({ id, patch }: { id: number; patch: VehiclePatch }) => vehiclesApi.update(id, patch),
+    [vehicleKeys.all],
+  )
 
 export const useDeleteVehicle = () => useApiMutation(vehiclesApi.remove, [vehicleKeys.all])

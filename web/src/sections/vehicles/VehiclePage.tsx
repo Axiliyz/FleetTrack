@@ -165,7 +165,11 @@ function VehicleView({ vehicle }: { vehicle: Vehicle }) {
 
       {dialog?.kind === 'edit' && <EditVehicleDialog vehicle={vehicle} onClose={close} />}
       {dialog?.kind === 'delete' && (
-        <DeleteVehicleDialog vehicle={vehicle} onClose={close} onDeleted={() => navigate('/vehicles', { replace: true })} />
+        <DeleteVehicleDialog
+          vehicle={vehicle}
+          onClose={close}
+          onDeleted={() => navigate('/vehicles', { replace: true })}
+        />
       )}
       {dialog?.kind === 'assign' && <AssignDeviceDialog vehicle={vehicle} onClose={close} />}
       {dialog?.kind === 'send' && <SendPointDialog vehicle={vehicle} last={last} onClose={close} />}
@@ -183,8 +187,12 @@ function PointTable({ points, onDelete }: { points: TelemetryEvent[]; onDelete?:
         <thead>
           <tr>
             <th scope="col">Время</th>
-            <th scope="col" className="num">Скорость</th>
-            <th scope="col" className="num">Топливо</th>
+            <th scope="col" className="num">
+              Скорость
+            </th>
+            <th scope="col" className="num">
+              Топливо
+            </th>
             <th scope="col">Координаты</th>
             <th scope="col">Рейс</th>
             {onDelete && <th scope="col" aria-label="Действия" />}

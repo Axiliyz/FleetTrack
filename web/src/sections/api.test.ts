@@ -73,8 +73,20 @@ describe('тревоги', () => {
 
   it('правило уходит без organization_id', async () => {
     const calls = recordFetch()
-    await alertsApi.createRule({ type: 'LOW_FUEL', name: 'Мало топлива', threshold: 15, severity: 'MEDIUM', enabled: true })
-    expect(calls[0].body).toEqual({ type: 'LOW_FUEL', name: 'Мало топлива', threshold: 15, severity: 'MEDIUM', enabled: true })
+    await alertsApi.createRule({
+      type: 'LOW_FUEL',
+      name: 'Мало топлива',
+      threshold: 15,
+      severity: 'MEDIUM',
+      enabled: true,
+    })
+    expect(calls[0].body).toEqual({
+      type: 'LOW_FUEL',
+      name: 'Мало топлива',
+      threshold: 15,
+      severity: 'MEDIUM',
+      enabled: true,
+    })
   })
 })
 
