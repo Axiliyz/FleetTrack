@@ -1,5 +1,5 @@
 # build stage
-FROM golang:1.26.3 AS builder
+FROM golang:1.26.11 AS builder
 
 WORKDIR /app
 COPY go.mod go.sum ./

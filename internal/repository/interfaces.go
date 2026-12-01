@@ -259,7 +259,7 @@ type AlertRuleRepository interface {
 // AlertRepository определяет контракт хранения и управления жизненным циклом алертов (stateful alerting)
 type AlertRepository interface {
 	// GetActiveAlert ищет текущий незакрытый алерт (status != RESOLVED) для конкретной машины и правила
-	// Возвращает model.ErrNotFound, если активного алерта нет (использует partial unique index)
+	// Возвращает model.ErrNotFound, если активного алерта нет
 	GetActiveAlert(ctx context.Context, vehicleID, ruleID int) (model.Alert, error)
 
 	// Create сохраняет новый сработавший алерт со статусом FIRED
